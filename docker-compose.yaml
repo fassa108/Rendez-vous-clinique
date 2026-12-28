@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: clinique
+      POSTGRES_PASSWORD: clinique_dev # base locale seulement
+      POSTGRES_DB: clinique
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinique -d clinique"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  db-data:
