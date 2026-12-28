@@ -1,0 +1,55 @@
+name: api-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+    env:
+      DATABASE_URL: postgresql+psycopg://clinique:clinique_dev@127.0.0.1:5432/clinique
+    services:
+      db:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: clinique
+          POSTGRES_PASSWORD: clinique_dev
+          POSTGRES_DB: clinique
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clinique -d clinique"
+          --health-interval 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Installer les bibliothèques
+        run: |
+          pip install uv==0.11.32
+          uv sync --locked
+      - name: Vérifier le style
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Appliquer les migrations
+        run: uv run alembic upgrade head
+      - name: Lancer les tests
+        run: uv run pytest --cov=app --cov-report=term-missing --cov-fail-under=70
+      - name: Chercher des failles dans le code
+        run: uv run bandit -r app
+      - name: Chercher des failles dans les bibliothèques
+        run: uv run pip-audit
+      - name: Construire l'image Docker
+        run: docker build -t api .
