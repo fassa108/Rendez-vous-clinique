@@ -1,2 +1,32 @@
 # Rendez-vous-clinique
-Plateforme de réservation sécurisée pour une clinique de physiothérapie fictive : FastAPI, PostgreSQL, React et React Native.
+
+Plateforme de réservation sécurisée pour une clinique de physiothérapie fictive : FastAPI, PostgreSQL, React et React Native. Toutes les données sont fictives.
+
+## Lancer en local
+
+Il faut Docker Desktop.
+
+```sh
+docker compose up -d --build
+```
+
+- État de l'API : http://localhost:8000/health
+- Documentation de l'API : http://localhost:8000/docs
+
+## Développer l'API
+
+Il faut Python 3.12 et uv (`python -m pip install uv`). Copier `api/.env.example` vers `api/.env`, puis :
+
+```sh
+docker compose up -d db
+cd api
+python -m uv sync
+python -m uv run alembic upgrade head
+python -m uv run pytest
+```
+
+## Règles
+
+- On passe par une branche et une pull request ; la CI doit être verte.
+- Commits : `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`.
+- Aucun secret dans le dépôt : seul `.env.example` est versionné.
