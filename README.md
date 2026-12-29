@@ -25,6 +25,18 @@ python -m uv run alembic upgrade head
 python -m uv run pytest
 ```
 
+## Développer le site web
+
+Il faut Node.js 22. L'API doit tourner (`docker compose up -d`).
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+Le site est à http://localhost:5173. Tests : `npm test`.
+
 ## Règles
 
 - On passe par une branche et une pull request ; la CI doit être verte.
