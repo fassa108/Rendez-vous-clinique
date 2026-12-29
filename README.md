@@ -37,6 +37,18 @@ npm run dev
 
 Le site est à http://localhost:5173. Tests : `npm test`.
 
+## Développer l'application mobile
+
+Il faut Node.js 22 et l'application Expo Go sur un téléphone connecté au même Wi-Fi.
+
+```sh
+cd mobile
+npm ci
+npx expo start
+```
+
+Scanner le QR code avec Expo Go. Tests : `npm test`.
+
 ## Règles
 
 - On passe par une branche et une pull request ; la CI doit être verte.
