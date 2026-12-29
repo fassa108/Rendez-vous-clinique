@@ -15,10 +15,10 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Clinique Physio Mont-Royal</Text>
+      <Text style={styles.title}>Rendez-vous Clinique</Text>
       <Text>Serveur : {status}</Text>
       <StatusBar style="auto" />
-    </View>
+    </View>   
   );
 }
 
