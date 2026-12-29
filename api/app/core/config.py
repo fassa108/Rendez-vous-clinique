@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env")
 
     database_url: str
+    cors_origins: str = "http://localhost:5173"
 
 
 settings = Settings()
